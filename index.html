@@ -13,7 +13,6 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;c
 .dog{width:52px;height:auto;display:block;margin:0;background:none;border:0;border-radius:0}
 h1{font-size:19px;margin:0;letter-spacing:.3px;font-weight:800}
 h1 small{display:block;color:#d9c7ff;font-size:13px;font-weight:500}
-#stat{margin-left:auto;color:#fff;font-size:13px;font-weight:700;text-align:right}
 .card{background:var(--cream);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .btn{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:15px 18px;font-size:17px;cursor:pointer;font-weight:700;font-family:inherit;margin-top:10px}
 .btn:first-child{margin-top:0}
@@ -53,6 +52,37 @@ input[type=text]{width:100%}
 .truco{background:#fff7d6;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:15px}
 .bubble{background:#fff;border:2px dashed var(--purple);border-radius:14px;padding:12px;margin-top:12px}
 [hidden]{display:none!important}
+@keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card:not([hidden]){animation:subir .3s cubic-bezier(.2,.7,.2,1) both}
+.q,.caso{animation:subir .28s ease both}
+.bar i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.opt{transition:transform .15s ease,box-shadow .15s ease}
+.opt:active{transform:scale(.98)}
+.dash{display:grid;gap:0}
+.kpis{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring>div{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:24px}.ring small{font-size:11px;color:#6b5b8f}
+.rango{flex:1;min-width:160px}
+.rango b{font-size:20px}
+.rango p{margin:4px 0 0;font-size:14px;color:#4a3d6b}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.tile{background:#f4f0fb;border-radius:14px;padding:10px 4px;text-align:center}
+.tile b{display:block;font-size:20px}.tile span{font-size:12px;color:#6b5b8f;font-weight:600}
+.sec0{font-size:13px;text-transform:uppercase;letter-spacing:.6px;font-weight:800;color:#6b5b8f;margin:0 0 10px}
+.fila{display:block;width:100%;background:#fff;border:0;border-radius:12px;padding:10px 12px;margin:6px 0;text-align:left;font-family:inherit;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+button.fila{cursor:pointer}
+button.fila:active{transform:scale(.99)}
+.fh{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.fila small{font-size:12px;color:#6b5b8f}
+.fila .bar{margin:6px 0 2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .btn{margin:0}
+.muted{color:#6b5b8f;font-size:14px}
+.consejo{background:var(--purple);color:#fff}
+.consejo p{margin:0}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -60,16 +90,10 @@ input[type=text]{width:100%}
   <header class="hero">
     <img class="dog" src="jagger.png" alt="Jagger">
     <h1>JAGGER <small>te ayuda a estudiar</small></h1>
-    <div id="stat" style="font-size:14px;margin-top:6px"></div>
   </header>
 
-  <section class="card" id="setup">
-    <p><b>Elige el tema</b> y Jagger te da 10 preguntas de varios tipos: opción múltiple, verdadero o falso, completar, casos prácticos y relacionar. Cada ronda sale distinta.</p>
-    <select id="filtro"></select>
-    <button class="btn" id="btnStart">¡Empezar ronda! 🐾</button>
-    <button class="btn alt" id="btnLectura">Control de lectura fecha mañana</button>
-    <button class="btn alt" id="btnDebiles">🎯 Repasar mis puntos débiles</button>
-    <button class="btn alt" id="btnProgreso">📊 Mi progreso</button>
+  <section id="setup">
+    <div id="inicio"></div>
   </section>
 
   <section class="card" id="quiz" hidden>
@@ -169,7 +193,7 @@ function armarRonda(modoFallos){
 
 function iniciar(modoFallos){
   armarRonda(modoFallos);
-  $('#setup').hidden=true;$('#result').hidden=true;$('#progreso').hidden=true;$('#quiz').hidden=false;
+  mostrar('quiz');
   renderQ();window.scrollTo(0,0);
 }
 
@@ -234,8 +258,6 @@ $('#next').onclick=()=>{
   $('#aviso').textContent='';
   if(actual<ronda.length-1){actual++;renderQ();}else mostrarResultados();
 };
-$('#btnStart').onclick=()=>iniciar(false);
-$('#btnLectura').onclick=()=>{filtro='LEC';iniciar(false);};
 
 function evaluar(q,r){
   if(q.tipo==='mc'||q.tipo==='caso')return{ok:r===q.ci,tu:q.opts[r],co:q.opts[q.ci]};
@@ -286,11 +308,10 @@ function mostrarResultados(){
     +(malas.length?'<button class="btn alt" id="btnFallos">🪖 Repetir solo mis fallos</button>':'')+'</div>';
   $('#quiz').hidden=true;
   $('#result').innerHTML=h;
-  $('#result').hidden=false;
+  mostrar('result');
   $('#btnNueva').onclick=()=>iniciar(false);
-  $('#btnInicio').onclick=()=>{$('#result').hidden=true;$('#setup').hidden=false;window.scrollTo(0,0);};
+  $('#btnInicio').onclick=irInicio;
   if($('#btnFallos'))$('#btnFallos').onclick=()=>iniciar(true);
-  $('#stat').textContent='Último resultado: '+n+'/10';
   window.scrollTo(0,0);
 }
 
@@ -373,8 +394,8 @@ function renderProgreso(){
   $('#btnDescargar').onclick=descargarProgreso;
   $('#btnGH').onclick=enviarGitHub;
 }
-function abrirProgreso(){$('#setup').hidden=true;$('#quiz').hidden=true;$('#result').hidden=true;$('#progreso').hidden=false;renderProgreso();window.scrollTo(0,0);}
-function cerrarProgreso(){$('#progreso').hidden=true;$('#setup').hidden=false;window.scrollTo(0,0);}
+function abrirProgreso(){renderProgreso();mostrar('progreso');}
+function cerrarProgreso(){irInicio();}
 async function descargarProgreso(){
   const estado=$('#ghEstado');
   const texto=JSON.stringify({exportado:new Date().toISOString(),historial:leerHist()},null,2);
@@ -408,14 +429,55 @@ async function enviarGitHub(){
     estado.textContent='✅ Intentos guardados en GitHub.';
   }catch(err){estado.textContent='No se pudo guardar ('+err.message+'). Revisa el repositorio y el token.';}
 }
-$('#btnProgreso').onclick=abrirProgreso;
-$('#btnDebiles').onclick=()=>{modoDebil=true;filtro='all';iniciar(false);modoDebil=false;};
 
+function mostrar(id){
+  ['setup','quiz','result','progreso'].forEach(s=>{$('#'+s).hidden=(s!==id);});
+  window.scrollTo(0,0);
+}
+function irInicio(){filtro='all';renderInicio();mostrar('setup');}
+const colorDe=p=>p===null||p===undefined?'var(--line)':p<50?'var(--red)':p<75?'var(--yellow)':'var(--green)';
+const filaBar=p=>'<div class="bar"><i style="width:'+(p||0)+'%;background:'+colorDe(p)+'"></i></div>';
+function renderInicio(){
+  const s=estadisticas();
+  const [niv,ico]=nivelDe(s);
+  const med=medallasDe(s);
+  const pct=s.pct;
+  const clases=Object.keys(CL).filter(k=>k!=='LEC').map(k=>{const d=s.porClase[k];return{k,p:d?Math.round(d.ok/d.n*100):null,n:d?d.n:0,ok:d?d.ok:0};})
+    .sort((a,b)=>(a.p===null)-(b.p===null)||(a.p||0)-(b.p||0));
+  const tipos=Object.keys(TIPOS).map(k=>{const d=s.porTipo[k];return{k,p:d?Math.round(d.ok/d.n*100):null,n:d?d.n:0,ok:d?d.ok:0};});
+  const filaC=c=>'<button class="fila" data-c="'+c.k+'"><div class="fh"><span>'+esc(CL[c.k])+'</span><b>'+(c.p===null?'—':c.p+'%')+'</b></div>'+filaBar(c.p)
+    +'<small>'+(c.n?c.ok+' de '+c.n+' aciertos · toca para repasar':'sin datos · toca para practicar')+'</small></button>';
+  const fallos=s.lista.slice(0,3).map(x=>'<div class="res mal"><span class="tag">'+x.n+' fallo'+(x.n>1?'s':'')+'</span><span class="tag">'+esc(CL[x.c]||'')+'</span><p><b>'+esc(x.t)+'</b></p><p>Correcta: <b>'+esc(x.co)+'</b></p></div>').join('')
+    ||'<p class="muted">Sin fallos registrados. 🎉</p>';
+  const opts='<option value="all">Todo mezclado</option>'+Object.keys(CL).filter(k=>k!=='LEC').map(k=>'<option value="'+k+'">'+esc(CL[k])+'</option>').join('');
+  $('#inicio').innerHTML=
+    '<div class="dash">'
+    +'<div class="card"><div class="kpis">'
+      +'<div class="ring" style="background:conic-gradient(var(--green) '+((pct||0)*3.6)+'deg,var(--line) 0)"><div><b>'+(pct===null?'—':pct+'%')+'</b><small>aciertos</small></div></div>'
+      +'<div class="rango"><div class="muted">Hola, Paulina</div><b>'+ico+' '+niv+'</b><p>'+(s.rondas?esc(FRASE_NIVEL[niv]):'Haz tu primera ronda para empezar tu carrera militar 🐾')+'</p></div>'
+    +'</div>'
+    +'<div class="tiles"><div class="tile"><b>'+s.rondas+'</b><span>rondas</span></div><div class="tile"><b>'+s.total+'</b><span>preguntas</span></div><div class="tile"><b>'+s.racha+'</b><span>días seguidos</span></div><div class="tile"><b>'+med.length+'</b><span>medallas</span></div></div>'
+    +'<div style="margin-top:12px">'+(med.map(m=>'<span class="tag">'+esc(m)+'</span>').join('')||'<span class="muted">Sin medallas todavía</span>')+'</div>'
+    +'</div>'
+    +'<div class="card"><div class="sec0">Empezar</div><select id="filtro">'+opts+'</select>'
+      +'<button class="btn" id="btnStart">¡Empezar ronda! 🐾</button>'
+      +'<div class="row2" style="margin-top:10px"><button class="btn alt" id="btnLectura">📖 Control de lectura</button><button class="btn alt" id="btnDebiles"'+(s.rondas?'':' disabled')+'>🎯 Repasar débiles</button></div>'
+    +'</div>'
+    +'<div class="card"><div class="sec0">Clases · de la más débil a la más fuerte</div>'+clases.map(filaC).join('')+'</div>'
+    +'<div class="card"><div class="sec0">Tipos de pregunta</div>'+tipos.map(t=>'<div class="fila"><div class="fh"><span>'+TIPOS[t.k]+'</span><b>'+(t.p===null?'—':t.p+'%')+'</b></div>'+filaBar(t.p)+'<small>'+(t.n?t.ok+' de '+t.n+' aciertos':'sin datos')+'</small></div>').join('')+'</div>'
+    +'<div class="card"><div class="sec0">Fallos recientes</div>'+fallos+'<button class="btn alt" id="btnDetalle" style="margin-top:10px">Detalle y guardar en GitHub →</button></div>'
+    +'<div class="card consejo"><p>💬 '+esc(CONSEJOS[rnd(CONSEJOS.length)])+'</p></div>'
+    +'</div>';
+  $('#filtro').onchange=e=>{filtro=e.target.value;};
+  $('#btnStart').onclick=()=>iniciar(false);
+  $('#btnLectura').onclick=()=>{filtro='LEC';iniciar(false);};
+  $('#btnDebiles').onclick=()=>{modoDebil=true;filtro='all';iniciar(false);modoDebil=false;};
+  $('#btnDetalle').onclick=abrirProgreso;
+  document.querySelectorAll('#inicio button.fila[data-c]').forEach(b=>b.onclick=()=>{filtro=b.dataset.c;iniciar(false);});
+}
 (function init(){
-  const sel=$('#filtro');
-  sel.innerHTML='<option value="all">Todo mezclado</option>'+Object.keys(CL).filter(k=>k!=='LEC').map(k=>'<option value="'+k+'">'+esc(CL[k])+'</option>').join('');
-  sel.onchange=()=>{filtro=sel.value;};
-  $('#stat').textContent='Banco: '+BANCO.length+' ideas · varios tipos de pregunta';
+  renderInicio();
+  mostrar('setup');
 })();
 </script>
 </body>
