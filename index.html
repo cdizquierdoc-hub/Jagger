@@ -153,12 +153,13 @@ let filtro='all', ronda=[], actual=0, resp=[], ultimaIds=[], ultimaFallos=[];
 function cargarFallos(){try{return JSON.parse(localStorage.getItem('jagger-fallos-v2')||'{}')}catch(e){return{}}}
 function guardarFallos(o){try{localStorage.setItem('jagger-fallos-v2',JSON.stringify(o))}catch(e){}}
 
-function tiposDisponibles(c){return Object.keys(PESO).filter(t=>c[t]&&c[t].length)}
+// Control de lectura: solo verdadero/falso y opción múltiple, como los controles reales
+function tiposDisponibles(c){const ok=c.c==='LEC'?['mc','vf']:Object.keys(PESO);return ok.filter(t=>c[t]&&c[t].length)}
 
 function buildQ(c){
-  const ts=tiposDisponibles(c);
-  let total=ts.reduce((s,t)=>s+PESO[t],0), r=Math.random()*total, tipo=ts[0];
-  for(const t of ts){ if(r<PESO[t]){tipo=t;break;} r-=PESO[t]; }
+  const ts=tiposDisponibles(c), pes=c.c==='LEC'?{vf:2,mc:1}:PESO;
+  let total=ts.reduce((s,t)=>s+pes[t],0), r=Math.random()*total, tipo=ts[0];
+  for(const t of ts){ if(r<pes[t]){tipo=t;break;} r-=pes[t]; }
   if(tipo==='vf'){const [s,v]=pick(c.vf);return{tipo,c,q:s,v};}
   if(tipo==='fill'){const row=pick(c.fill);return{tipo,c,q:row[0],ans:row[1],alts:row.slice(1)};}
   if(tipo==='par'){
