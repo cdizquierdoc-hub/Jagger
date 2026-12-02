@@ -5,42 +5,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jagger te ayuda a estudiar · Banco de obligaciones</title>
 <style>
-:root{--olive:#4b5a2b;--olive-d:#2c3617;--sand:#e4d3a2;--cream:#fbf5e4;--gold:#e7b94a;--red:#b5483a;--green:#3f8f4f;--ink:#27301a}
+:root{--purple:#46178f;--ink:#1b0c41;--line:#d9cdf0;--red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--cream:#fff;--olive:#46178f;--olive-d:#1b0c41;--sand:#efe9fb;--gold:#ffa602;--green2:#26890c}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:16px;
-background:radial-gradient(circle at 20% 20%,#6f7f3f 0 18%,transparent 19%),radial-gradient(circle at 70% 40%,#3b4a22 0 22%,transparent 23%),radial-gradient(circle at 40% 80%,#8a9a55 0 20%,transparent 21%),radial-gradient(circle at 90% 90%,#2f3d1b 0 18%,transparent 19%),#55652f}
-.wrap{max-width:880px;margin:0 auto}
-.hero{background:var(--olive-d);border:4px solid var(--gold);border-radius:18px;padding:16px;color:var(--cream);text-align:center}
-.dog{width:170px;height:auto;display:block;margin:0 auto;background:none;border:0;border-radius:0}
-h1{font-size:28px;margin:8px 0 0;letter-spacing:2px}
-h1 small{display:block;color:var(--gold);font-size:17px;letter-spacing:1px}
-.card{background:var(--cream);border-radius:16px;padding:18px;margin:14px 0;border:3px solid var(--olive);box-shadow:0 6px 0 rgba(0,0,0,.25)}
-.btn{background:var(--olive);color:var(--cream);border:0;border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer;font-weight:bold}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;padding:14px;background:var(--purple)}
+.wrap{max-width:640px;margin:0 auto}
+.hero{display:flex;align-items:center;gap:12px;color:#fff;padding:4px 2px 0}
+.dog{width:52px;height:auto;display:block;margin:0;background:none;border:0;border-radius:0}
+h1{font-size:19px;margin:0;letter-spacing:.3px;font-weight:800}
+h1 small{display:block;color:#d9c7ff;font-size:13px;font-weight:500}
+#stat{margin-left:auto;color:#fff;font-size:13px;font-weight:700;text-align:right}
+.card{background:var(--cream);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.btn{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:15px 18px;font-size:17px;cursor:pointer;font-weight:700;font-family:inherit;margin-top:10px}
+.btn:first-child{margin-top:0}
 .btn:disabled{opacity:.4;cursor:default}
-.btn.alt{background:var(--gold);color:var(--ink)}
-select,input[type=text]{font-size:16px;padding:9px;border-radius:10px;border:2px solid var(--olive);max-width:100%;font-family:inherit}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav .btn{flex:1;margin-top:0}
+select,input[type=text]{font-size:16px;padding:13px;border-radius:14px;border:2px solid var(--line);max-width:100%;font-family:inherit;background:#fff;color:var(--ink)}
+select#filtro{width:100%;margin-bottom:6px}
 input[type=text]{width:100%}
-.bar{height:14px;background:#d8cfae;border-radius:10px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .3s}
-.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px}
-.tag{display:inline-block;font-size:12px;background:var(--sand);padding:2px 9px;border-radius:99px;margin:2px 4px 2px 0}
-.q{font-size:19px;line-height:1.45;margin:12px 0 4px;font-weight:bold}
-.caso{background:#fff;border-left:6px solid var(--gold);border-radius:10px;padding:12px 14px;margin:10px 0;line-height:1.5}
-.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:2px solid var(--olive);background:#fff;font-size:16px;cursor:pointer;color:var(--ink);font-family:inherit}
-.opt.sel{background:var(--olive);color:var(--cream)}
-.opt .L{display:inline-block;width:28px;font-weight:bold}
-.vfrow{display:flex;gap:12px}.vfrow .opt{text-align:center;font-weight:bold}
-.par{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin:8px 0}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
-.aviso{color:var(--red);min-height:20px;font-size:14px;margin-top:6px}
-.res{background:#fff;border-left:8px solid var(--green);border-radius:10px;padding:12px 14px;margin:10px 0}
+.bar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--sand);color:var(--purple);padding:4px 10px;border-radius:99px;margin:4px 6px 4px 0}
+.q{font-size:22px;line-height:1.35;margin:14px 0 18px;font-weight:800;text-align:center}
+.caso{background:#f6f2fd;border-left:6px solid var(--gold);border-radius:12px;padding:14px;margin:10px 0;line-height:1.5;font-size:15px}
+#opciones{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin:0;border-radius:14px;border:4px solid transparent;background:var(--ink);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.35;min-height:60px}
+.opt[data-i="0"]{background:var(--red)}
+.opt[data-i="1"]{background:var(--blue)}
+.opt[data-i="2"]{background:var(--yellow)}
+.opt[data-i="3"]{background:var(--green)}
+.opt.sel{border-color:#fff;box-shadow:0 0 0 4px var(--ink)}
+.opt .L{display:inline-flex;flex:none;width:28px;height:28px;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.25);font-size:14px}
+.vfrow{display:flex;gap:10px}
+.vfrow .opt{flex:1;justify-content:center;font-size:18px;min-height:90px}
+.vfrow .opt[data-v="1"]{background:var(--blue)}
+.vfrow .opt[data-v="0"]{background:var(--red)}
+.par{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;margin:8px 0}
+.aviso{color:var(--red);min-height:20px;font-size:14px;margin-top:6px;font-weight:700}
+.res{background:#fff;border-left:8px solid var(--green);border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 0 var(--line)}
 .res.mal{border-color:var(--red)}
 .res p{margin:4px 0}
-.sec{font-size:20px;margin:18px 0 6px;color:var(--olive-d)}
-.score{font-size:44px;font-weight:bold;text-align:center;color:var(--olive-d)}
-.conn{background:#f1ecd2;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:15px}
-.truco{background:#fff7d6;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:15px}
-.bubble{background:#fff;border:2px dashed var(--olive);border-radius:14px;padding:12px;margin-top:12px}
+.sec{font-size:19px;margin:18px 0 6px;color:var(--ink);font-weight:800}
+.score{font-size:48px;font-weight:800;text-align:center;color:var(--purple)}
+.conn{background:#f6f2fd;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:15px}
+.truco{background:#fff7d6;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:15px}
+.bubble{background:#fff;border:2px dashed var(--purple);border-radius:14px;padding:12px;margin-top:12px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -350,7 +361,7 @@ function renderProgreso(){
   h+='<div class="sec">❌ Preguntas en las que fallas</div>';
   h+=s.lista.length?s.lista.slice(0,10).map(x=>'<div class="res mal"><span class="tag">'+x.n+' fallo'+(x.n>1?'s':'')+'</span><span class="tag">'+esc(CL[x.c])+'</span><p><b>'+esc(x.t)+'</b></p><p>Correcta: <b>'+esc(x.co)+'</b></p></div>').join(''):'<p>Sin fallos registrados. 🎉</p>';
   h+='<div class="sec">☁️ Guardar intentos en GitHub</div>'
-    +'<p style="font-size:14px">Usa un token de grano fino con permiso de contenidos solo en un repositorio privado. El token se queda en este navegador y no va en el código.</p>'
+    +'<p style="font-size:14px">Usa un token de grano fino limitado solo a este repositorio, con permiso de escritura sobre contenidos. El token no se guarda en la app.</p>'
     +'<input type="text" id="ghRepo" placeholder="usuario/repositorio-privado" value="'+esc(cfg.repo||'')+'" style="margin-bottom:8px">'
     +'<input type="password" id="ghToken" placeholder="token de GitHub" style="margin-bottom:8px;width:100%;font-size:16px;padding:9px;border-radius:10px;border:2px solid var(--olive)">'
     +'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnGH">Guardar intentos</button><button class="btn alt" id="btnDescargar">Descargar progreso (.json)</button></div>'
